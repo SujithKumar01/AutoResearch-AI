@@ -1,0 +1,152 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.10.2"
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "24"
+
+jobs:
+  python:
+    name: Python · lint, types, unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with: { version: "${{ env.UV_VERSION }}", python-version: "${{ env.PYTHON_VERSION }}", enable-cache: true }
+      - run: uv sync --frozen
+      - name: Ruff
+        run: |
+          uv run ruff check packages apps/api apps/worker tests/integration conftest.py scripts/init_env.py scripts/export_openapi.py
+          uv run ruff format --check packages apps/api apps/worker
+      - name: MyPy (strict)
+        run: uv run mypy
+      - name: Unit tests (+ prototype tests)
+        run: uv run pytest -q
+      - name: OpenAPI document is up to date
+        run: |
+          AR_LOG_LEVEL=WARNING uv run python scripts/export_openapi.py
+          git diff --exit-code apps/web/openapi.json
+
+  integration:
+    name: Integration tests (real PostgreSQL, Redis, S3, MLflow)
+    runs-on: ubuntu-24.04
+    needs: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with: { version: "${{ env.UV_VERSION }}", python-version: "${{ env.PYTHON_VERSION }}", enable-cache: true }
+      - run: uv sync --frozen
+      - name: Generate throwaway secrets
+        run: python3 scripts/init_env.py
+      - name: Start infrastructure
+        run: docker compose -f infra/compose/compose.yaml --env-file .env --profile infra up -d --build --wait
+      - name: Migrate and bootstrap
+        run: |
+          uv run alembic -c packages/core/alembic.ini upgrade head
+          uv run alembic -c packages/core/alembic.ini check   # models and migrations agree
+          uv run python -m autoresearch_core.bootstrap
+      - name: Integration tests
+        run: PYTHONPATH=. uv run pytest -q -m integration
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose -f infra/compose/compose.yaml --env-file .env --profile infra logs --tail 200
+
+  web:
+    name: Web · lint, types, build
+    runs-on: ubuntu-24.04
+    defaults:
+      run: { working-directory: apps/web }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - name: Generated API types are up to date
+        run: npm run gen:api && git diff --exit-code src/lib/api/schema.d.ts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  e2e:
+    name: End-to-end (Playwright against the container stack)
+    runs-on: ubuntu-24.04
+    needs: [python, web]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - name: Start the full stack
+        run: |
+          python3 scripts/init_env.py
+          docker compose -f infra/compose/compose.yaml --env-file .env --profile infra --profile app up -d --build --wait
+      - name: Playwright
+        working-directory: apps/web
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with: { name: playwright-traces, path: apps/web/test-results }
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose -f infra/compose/compose.yaml --env-file .env --profile infra --profile app logs --tail 200
+
+  security:
+    name: Security · secrets and dependency audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { fetch-depth: 0 }
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e  # v3.0.0
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with: { version: "${{ env.UV_VERSION }}", python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Python dependency audit
+        run: uv export --frozen --no-hashes --all-packages --no-emit-workspace -o /tmp/req.txt && uvx pip-audit -r /tmp/req.txt --no-deps --disable-pip --strict
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with: { node-version: "${{ env.NODE_VERSION }}" }
+      - name: npm audit (high and critical)
+        working-directory: apps/web
+        run: npm ci --no-audit --no-fund && npm audit --omit=dev --audit-level=high
+
+  images:
+    name: Docker images · build and scan
+    runs-on: ubuntu-24.04
+    needs: [python, web]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Build images
+        run: |
+          python3 scripts/init_env.py
+          GIT_SHA=${{ github.sha }} docker compose -f infra/compose/compose.yaml --env-file .env --profile infra --profile app build
+      - name: Scan images (Trivy, fail on HIGH/CRITICAL with a fix available)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          scan-type: image
+          image-ref: autoresearch/python-app:dev
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Scan web image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          scan-type: image
+          image-ref: autoresearch/web:dev
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

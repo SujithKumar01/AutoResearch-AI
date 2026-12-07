@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/
+mlruns/
+data/raw/*
+experiments/*
+!data/raw/.gitkeep
+!experiments/.gitkeep
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# web
+node_modules/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# tool caches / temp files
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+~$*
+*.swp
