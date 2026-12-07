@@ -1,0 +1,83 @@
+# uv workspace root (virtual: not itself a package).
+# One venv for the platform packages and the prototype. Lock file: uv.lock.
+[project]
+name = "autoresearch-workspace"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+default-groups = ["dev", "prototype"]  # installed by `uv sync`
+
+[tool.uv.workspace]
+members = ["packages/core", "apps/api", "apps/worker"]
+
+[tool.uv.sources]
+autoresearch-core = { workspace = true }
+autoresearch-api = { workspace = true }
+autoresearch-worker = { workspace = true }
+
+[dependency-groups]
+# The working Streamlit prototype (autoresearch/, app.py, scripts/). Kept runnable throughout.
+prototype = [
+    "pandas>=3.1,<3.2", "numpy>=2.5,<2.6", "scipy>=1.18,<1.19", "scikit-learn>=1.9,<1.10",
+    "xgboost>=3.4,<3.5", "lightgbm>=4.7,<4.8", "imbalanced-learn>=0.14,<0.15",
+    "streamlit>=1.66,<1.67", "altair>=6.3,<6.4", "openpyxl>=3.1",
+]
+dev = [
+    "autoresearch-core", "autoresearch-api", "autoresearch-worker",
+    "pytest>=9.2,<9.3", "pytest-asyncio>=1.2", "ruff>=0.17,<0.18", "mypy>=2.4,<2.5",
+    "httpx>=0.28,<0.29", "pip-audit>=2.9",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks", "apps/web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "TID", "RUF"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["autoresearch", "autoresearch_core", "autoresearch_api", "autoresearch_worker"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S603", "S106", "S105"]
+"tests/integration/**" = ["S603", "S608"]
+"autoresearch/**" = ["S", "BLE", "B", "RUF", "UP"]   # prototype: unchanged in Phase 1
+"app.py" = ["S", "BLE", "B", "RUF", "UP", "E"]
+"scripts/**" = ["S", "BLE", "B", "RUF", "E"]
+"baseline/**" = ["S", "B", "RUF"]
+"tests/test_pipeline.py" = ["S", "B", "RUF"]
+"**/migrations/**" = ["E501", "S608"]  # SQL built only from module constants
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["packages/core/src", "apps/api/src", "apps/worker/src"]
+mypy_path = ["packages/core/src", "apps/api/src", "apps/worker/src"]
+
+[[tool.mypy.overrides]]
+# Celery and kombu ship without complete type hints.
+module = ["autoresearch_worker.*"]
+disallow_untyped_decorators = false
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+# The prototype package (autoresearch/) is not written for strict typing; it is used, not type-checked (ADR-020).
+module = ["autoresearch", "autoresearch.*"]
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = ["pandas", "pandas.*", "sklearn.*", "celery", "celery.*", "kombu.*", "boto3.*", "botocore.*", "prometheus_client.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -m 'not integration'"
+pythonpath = ["."]
+testpaths = ["tests", "packages/core/tests", "apps/api/tests", "apps/worker/tests"]
+markers = ["integration: needs the Docker infra profile running (make infra-up)"]
+asyncio_default_fixture_loop_scope = "function"

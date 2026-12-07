@@ -1,0 +1,320 @@
+{
+  "rq2": {
+    "bank_marketing": {
+      "automated": {
+        "Random Forest + threshold 0.62": {
+          "accuracy": 0.9119932022335518,
+          "balanced_accuracy": 0.8615059967451295,
+          "precision": 0.5796078431372549,
+          "recall": 0.7963362068965517,
+          "f1": 0.6709033136631866,
+          "roc_auc": 0.9529097038775414,
+          "cv_mean": 0.6409967367756039,
+          "cv_std": 0.010364920682860601
+        },
+        "Random Forest": {
+          "accuracy": 0.8945132313668366,
+          "balanced_accuracy": 0.8836432437850842,
+          "precision": 0.5189710610932476,
+          "recall": 0.8696120689655172,
+          "f1": 0.6500201369311317,
+          "roc_auc": 0.9529097038775414,
+          "cv_mean": 0.638086225188308,
+          "cv_std": 0.011564315992889927
+        },
+        "Ensemble (top 3)": {
+          "accuracy": 0.884316581694586,
+          "balanced_accuracy": 0.8953022548233407,
+          "precision": 0.49270286047869233,
+          "recall": 0.9094827586206896,
+          "f1": 0.6391518364255964,
+          "roc_auc": 0.9552517217793292,
+          "cv_mean": 0.6244599565691707,
+          "cv_std": 0.010429626115336519
+        },
+        "Hist Gradient Boosting": {
+          "accuracy": 0.8726632677834426,
+          "balanced_accuracy": 0.8995549613189302,
+          "precision": 0.4673854447439353,
+          "recall": 0.9342672413793104,
+          "f1": 0.6230686309737693,
+          "roc_auc": 0.9546663462899194,
+          "cv_mean": 0.6091297415816432,
+          "cv_std": 0.008732529146226057
+        },
+        "Extra Trees": {
+          "accuracy": 0.8800679776644816,
+          "balanced_accuracy": 0.8886747311193924,
+          "precision": 0.48265895953757226,
+          "recall": 0.8997844827586207,
+          "f1": 0.6282919488337095,
+          "roc_auc": 0.95102945598849,
+          "cv_mean": 0.6090007102071903,
+          "cv_std": 0.008771664499278504
+        },
+        "LightGBM": {
+          "accuracy": 0.9235251274581209,
+          "balanced_accuracy": 0.7753363955846975,
+          "precision": 0.6895674300254453,
+          "recall": 0.584051724137931,
+          "f1": 0.632438739789965,
+          "roc_auc": 0.956456672484551,
+          "cv_mean": 0.5949716092697585,
+          "cv_std": 0.015382839987057473
+        },
+        "Decision Tree": {
+          "accuracy": 0.9133284777858703,
+          "balanced_accuracy": 0.772883597103637,
+          "precision": 0.6210407239819005,
+          "recall": 0.5915948275862069,
+          "f1": 0.6059602649006622,
+          "roc_auc": 0.9060097174395019,
+          "cv_mean": 0.5849506498204875,
+          "cv_std": 0.012779856421330149
+        },
+        "Logistic Regression": {
+          "accuracy": 0.8655013352755523,
+          "balanced_accuracy": 0.88564112693995,
+          "precision": 0.4519230769230769,
+          "recall": 0.9116379310344828,
+          "f1": 0.6042857142857143,
+          "roc_auc": 0.9437906858814096,
+          "cv_mean": 0.5822733632927436,
+          "cv_std": 0.00836209101493867
+        },
+        "XGBoost": {
+          "accuracy": 0.9226754066521,
+          "balanced_accuracy": 0.773446418463135,
+          "precision": 0.6848792884371029,
+          "recall": 0.5808189655172413,
+          "f1": 0.6285714285714286,
+          "roc_auc": 0.9550814602103873,
+          "cv_mean": 0.5820404521688817,
+          "cv_std": 0.011658407951719817
+        },
+        "Baseline (dummy)": {
+          "accuracy": 0.8873512988589464,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "cv_mean": 0.0,
+          "cv_std": 0.0
+        }
+      },
+      "best": "Random Forest + threshold 0.62",
+      "conventional": {
+        "Logistic Regression": {
+          "accuracy": 0.9166059723233795,
+          "f1": 0.5410821643286573,
+          "seconds": 0.15070170909166336
+        },
+        "Decision Tree": {
+          "accuracy": 0.896091284292304,
+          "f1": 0.5387931034482759,
+          "seconds": 0.19871516595594585
+        },
+        "Random Forest": {
+          "accuracy": 0.9208545763534839,
+          "f1": 0.5777202072538861,
+          "seconds": 0.9251275828573853
+        }
+      },
+      "automated_checks": {
+        "Missing target values": "pass",
+        "Target excluded from features": "pass",
+        "ID / constant / unusable columns": "pass",
+        "Dataset size": "pass",
+        "Class balance": "warn",
+        "Metric suits the task": "pass",
+        "Single-feature leakage scan": "pass",
+        "Train/test separation": "pass",
+        "Class proportions in split": "pass",
+        "Duplicate rows across train/test": "pass",
+        "Leak-safe preprocessing": "pass",
+        "Tuning used training data only": "pass",
+        "Beats the dummy baseline": "pass",
+        "Overfitting (train vs test)": "warn",
+        "Cross-validation agrees with test": "pass",
+        "Same-seed reproducibility": "pass",
+        "Stability across splits": "pass"
+      }
+    },
+    "wine_quality": {
+      "automated": {
+        "Ensemble (top 3)": {
+          "mae": 0.4267991184276464,
+          "rmse": 0.5924287844914772,
+          "r2": 0.524780432920446,
+          "cv_mean": 0.6111462835537915,
+          "cv_std": 0.024189332447690202
+        },
+        "Extra Trees": {
+          "mae": 0.4301926415087967,
+          "rmse": 0.5964172710566432,
+          "r2": 0.518360126353398,
+          "cv_mean": 0.6146489147702072,
+          "cv_std": 0.022404354287451324
+        },
+        "LightGBM": {
+          "mae": 0.42042623780715294,
+          "rmse": 0.5989418158351789,
+          "r2": 0.5142740782333282,
+          "cv_mean": 0.6196186758143208,
+          "cv_std": 0.02648817826958206
+        },
+        "Random Forest": {
+          "mae": 0.4467919939613718,
+          "rmse": 0.6039197455518589,
+          "r2": 0.5061665882911401,
+          "cv_mean": 0.6212029264246641,
+          "cv_std": 0.0230386003865428
+        },
+        "Hist Gradient Boosting": {
+          "mae": 0.4425417294316222,
+          "rmse": 0.6132390170134434,
+          "r2": 0.4908080033561286,
+          "cv_mean": 0.6301950806884433,
+          "cv_std": 0.027943276210416874
+        },
+        "XGBoost": {
+          "mae": 0.46647639953173126,
+          "rmse": 0.6181648376906054,
+          "r2": 0.48259501669565474,
+          "cv_mean": 0.6347536523284132,
+          "cv_std": 0.020884025890529852
+        },
+        "Decision Tree": {
+          "mae": 0.5659124462589478,
+          "rmse": 0.7380041917266404,
+          "r2": 0.262537963536022,
+          "cv_mean": 0.7314627775164364,
+          "cv_std": 0.017023100313924188
+        },
+        "Ridge Regression": {
+          "mae": 0.5644618752406235,
+          "rmse": 0.735629960911273,
+          "r2": 0.26727530431613455,
+          "cv_mean": 0.7347440294986379,
+          "cv_std": 0.01748560357713297
+        },
+        "Linear Regression": {
+          "mae": 0.5644129055666053,
+          "rmse": 0.7356891017063926,
+          "r2": 0.2671574851262719,
+          "cv_mean": 0.7348131390084879,
+          "cv_std": 0.0172273747189545
+        },
+        "Baseline (dummy)": {
+          "mae": 0.6690966681961484,
+          "rmse": 0.8596049647587839,
+          "r2": -0.0005063320339124822,
+          "cv_mean": 0.8765730750739141,
+          "cv_std": 0.02266726884544268
+        }
+      },
+      "best": "Ensemble (top 3)",
+      "conventional": {
+        "Linear Regression": {
+          "mae": 0.5644129055666053,
+          "rmse": 0.7356891017063928,
+          "r2": 0.2671574851262717,
+          "seconds": 0.0047152079641819
+        },
+        "Decision Tree": {
+          "mae": 0.5015384615384615,
+          "rmse": 0.8439832298734924,
+          "r2": 0.03552795190298563,
+          "seconds": 0.039222999941557646
+        },
+        "Random Forest": {
+          "mae": 0.4349076923076924,
+          "rmse": 0.6064914546927966,
+          "r2": 0.5019517900178184,
+          "seconds": 0.6536486248951405
+        }
+      },
+      "automated_checks": {
+        "Missing target values": "pass",
+        "Target excluded from features": "pass",
+        "ID / constant / unusable columns": "pass",
+        "Dataset size": "pass",
+        "Metric suits the task": "pass",
+        "Single-feature leakage scan": "pass",
+        "Train/test separation": "pass",
+        "Duplicate rows across train/test": "warn",
+        "Leak-safe preprocessing": "pass",
+        "Tuning used training data only": "pass",
+        "Beats the dummy baseline": "pass",
+        "Overfitting (train vs test)": "warn",
+        "Cross-validation agrees with test": "pass",
+        "Same-seed reproducibility": "pass",
+        "Stability across splits": "pass"
+      }
+    }
+  },
+  "rq3": {
+    "target_copy_bank": {
+      "expected": "fail",
+      "name": "Single-feature leakage scan",
+      "category": "Leakage",
+      "status": "fail",
+      "message": "These columns alone predict the target almost perfectly: `leak_copy` (roc_auc=1.000). Check they are known before the outcome; if not, drop them and re-run."
+    },
+    "noisy_proxy_wine": {
+      "expected": "fail",
+      "name": "Single-feature leakage scan",
+      "category": "Leakage",
+      "status": "fail",
+      "message": "These columns alone predict the target almost perfectly: `leak_proxy` (r2=1.000). Check they are known before the outcome; if not, drop them and re-run."
+    },
+    "duplicates_bank": {
+      "expected": "warn",
+      "name": "Duplicate rows across train/test",
+      "category": "Leakage",
+      "status": "warn",
+      "message": "1430 test rows (36.7%) have an identical copy in the training set. Scores may be optimistic; consider de-duplicating the dataset."
+    },
+    "clean_control_wine": {
+      "expected": "pass",
+      "name": "Single-feature leakage scan",
+      "category": "Leakage",
+      "status": "pass",
+      "message": "No column alone predicts the target suspiciously well (threshold r2 >= 0.95). Strongest single feature: `alcohol` (r2=0.203)."
+    },
+    "duration_semantic_leak": {
+      "scan_status": "pass",
+      "duration_single_feature": {
+        "feature": "duration",
+        "metric": "roc_auc",
+        "score": 0.805
+      },
+      "f1_with_duration": 0.6467661691542289,
+      "f1_without_duration": 0.46467391304347827,
+      "note": "Statistical scan cannot know a column is post-outcome; the user must exclude it (documented limitation)."
+    },
+    "leaky_protocol_demo": {
+      "accuracy_selection_before_cv": 0.8400000000000001,
+      "accuracy_selection_inside_pipeline": 0.55,
+      "true_accuracy_expected": 0.5
+    }
+  },
+  "consistency": {
+    "same_seed_identical": true,
+    "same_seed_rmse": [
+      0.627511536035426,
+      0.627511536035426
+    ],
+    "different_seed_rmse": [
+      0.6202632908033711,
+      0.6007545479122561,
+      0.6122887925288459
+    ],
+    "different_seed_best_models": [
+      "Random Forest",
+      "Random Forest",
+      "Random Forest"
+    ]
+  }
+}

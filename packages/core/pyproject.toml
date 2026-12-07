@@ -1,0 +1,25 @@
+[project]
+name = "autoresearch-core"
+version = "0.1.0"
+description = "Shared platform code: settings, logging, database, storage, request context."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.14,<2.15",
+    "pydantic-settings>=2.16,<2.17",
+    "sqlalchemy[asyncio]>=2.1,<2.2",
+    "psycopg[binary]>=3.3,<3.4",
+    "alembic>=1.20,<1.21",
+    "structlog>=26.1,<26.2",
+    "boto3>=1.43,<1.44",
+    "redis>=8.1,<8.2",
+    "argon2-cffi>=25.1,<25.2",
+    "pyjwt>=2.15,<2.16",
+    "celery[redis]>=5.7,<5.8",  # producer only: enqueue tasks by name
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autoresearch_core"]

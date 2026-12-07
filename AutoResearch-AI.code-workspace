@@ -1,0 +1,72 @@
+{
+  // VS Code workspace for AutoResearch AI (Gantt chart, Sprint 1: "Repository setup & VS Code workspace").
+  // Open it with: File → Open Workspace from File…, or `code AutoResearch-AI.code-workspace`.
+  "folders": [
+    { "name": "AutoResearch AI (root)", "path": "." },
+    { "name": "Prototype engine", "path": "autoresearch" },
+    { "name": "API (FastAPI)", "path": "apps/api" },
+    { "name": "Worker (Celery)", "path": "apps/worker" },
+    { "name": "Web (Next.js)", "path": "apps/web" },
+    { "name": "Core package", "path": "packages/core" },
+    { "name": "Docs", "path": "docs" }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:AutoResearch AI (root)}/.venv/bin/python",
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["-q"],
+    "python.testing.cwd": "${workspaceFolder:AutoResearch AI (root)}",
+    "[python]": {
+      "editor.defaultFormatter": "charliermarsh.ruff",
+      "editor.formatOnSave": true,
+      "editor.codeActionsOnSave": { "source.organizeImports": "explicit" }
+    },
+    "ruff.configuration": "${workspaceFolder:AutoResearch AI (root)}/pyproject.toml",
+    "mypy-type-checker.args": ["--config-file", "${workspaceFolder:AutoResearch AI (root)}/pyproject.toml"],
+    "typescript.tsdk": "apps/web/node_modules/typescript/lib",
+    "eslint.workingDirectories": ["apps/web"],
+    "editor.rulers": [120],
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/.mypy_cache": true,
+      "**/.ruff_cache": true,
+      "**/.next": true,
+      "**/node_modules": true
+    },
+    "files.watcherExclude": { "**/.venv/**": true, "**/node_modules/**": true, "**/.next/**": true }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "charliermarsh.ruff",
+      "ms-python.mypy-type-checker",
+      "dbaeumer.vscode-eslint",
+      "bradlc.vscode-tailwindcss",
+      "ms-azuretools.vscode-docker",
+      "ms-playwright.playwright",
+      "yzhang.markdown-all-in-one"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "API (uvicorn, reload)",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["autoresearch_api.main:create_app", "--factory", "--reload", "--port", "8100"],
+        "cwd": "${workspaceFolder:AutoResearch AI (root)}",
+        "envFile": "${workspaceFolder:AutoResearch AI (root)}/.env"
+      },
+      {
+        "name": "Prototype (Streamlit)",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "streamlit",
+        "args": ["run", "app.py", "--server.port", "8502"],
+        "cwd": "${workspaceFolder:AutoResearch AI (root)}"
+      }
+    ]
+  }
+}

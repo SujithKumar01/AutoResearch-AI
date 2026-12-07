@@ -1,0 +1,301 @@
+customerID,gender,SeniorCitizen,tenure,Contract,MonthlyCharges,TotalCharges,Churn
+1000-SYN,Male,1,41,Two year,112.79,4624.39,No
+1001-SYN,Male,1,12,One year,54.57,654.84,Yes
+1002-SYN,Female,1,53,Two year,24.99,1324.47,Yes
+1003-SYN,Male,0,15,One year,112.74,1691.10,No
+1004-SYN,Male,0,6,Month-to-month,115.63,693.78,Yes
+1005-SYN,Male,1,69,Two year,29.78,2054.82,No
+1006-SYN,Male,0,24,Two year,55.24,1325.76,No
+1007-SYN,Female,0,26,One year,67.64,1758.64,No
+1008-SYN,Male,1,46,One year,47.98,2207.08,No
+1009-SYN,Female,0,67,Month-to-month,67.51,4523.17,No
+1010-SYN,Female,1,15,One year,69.19,1037.85,No
+1011-SYN,Female,0,53,One year,21.92,1161.76,No
+1012-SYN,Male,0,63,One year,75.99,4787.37,No
+1013-SYN,Female,0,8,One year,24.07,192.56,No
+1014-SYN,Male,0,44,One year,20.26,891.44,No
+1015-SYN,Male,0,7,One year,39.82,278.74,Yes
+1016-SYN,Female,0,10,One year,34.64,346.40,Yes
+1017-SYN,Female,0,70,One year,45.84,3208.80,No
+1018-SYN,Male,0,29,Month-to-month,33.09,959.61,No
+1019-SYN,Female,1,62,One year,101.11,6268.82,No
+1020-SYN,Male,0,68,Two year,54.93,3735.24,No
+1021-SYN,Female,0,6,One year,63.66,381.96,No
+1022-SYN,Male,1,13,Month-to-month,66.15,859.95,No
+1023-SYN,Male,1,56,Two year,34.23,1916.88,No
+1024-SYN,Male,1,19,Month-to-month,71.66,1361.54,No
+1025-SYN,Female,0,48,One year,32.86,1577.28,No
+1026-SYN,Female,0,15,One year,29.54,443.10,No
+1027-SYN,Female,0,10,Month-to-month,32.41,324.10,No
+1028-SYN,Female,1,66,Two year,20.31,1340.46,No
+1029-SYN,Male,0,3,One year,93.81,281.43,Yes
+1030-SYN,Male,0,66,Two year,54.67,3608.22,No
+1031-SYN,Male,0,42,One year,81.64,3428.88,No
+1032-SYN,Male,0,29,One year,37.99,1101.71,No
+1033-SYN,Female,0,60,Two year,43.92,2635.20,No
+1034-SYN,Male,1,44,One year,113.5,4994.00,No
+1035-SYN,Male,0,25,Two year,51.77,1294.25,No
+1036-SYN,Male,0,44,Two year,97.96,4310.24,Yes
+1037-SYN,Female,1,25,Two year,65.8,1645.00,No
+1038-SYN,Male,0,50,Month-to-month,64.32,3216.00,No
+1039-SYN,Female,0,16,Month-to-month,20.75,332.00,No
+1040-SYN,Male,1,60,Two year,83.73,5023.80,No
+1041-SYN,Female,0,13,Month-to-month,70.66,918.58,No
+1042-SYN,Male,0,27,One year,20.8,561.60,No
+1043-SYN,Male,0,33,One year,72.44,2390.52,No
+1044-SYN,Female,0,58,Two year,84.25,4886.50,No
+1045-SYN,Male,0,16,Month-to-month,71.18,1138.88,No
+1046-SYN,Male,0,0,Two year,95.6, ,Yes
+1047-SYN,Female,0,15,Month-to-month,73.65,1104.75,No
+1048-SYN,Male,0,71,Two year,23.68,1681.28,No
+1049-SYN,Male,0,57,Two year,74.17,4227.69,No
+1050-SYN,Female,0,64,Two year,78.61,5031.04,No
+1051-SYN,Female,0,61,Month-to-month,68.78,4195.58,No
+1052-SYN,Female,0,57,Two year,31.71,1807.47,No
+1053-SYN,Female,0,30,Month-to-month,60.83,1824.90,No
+1054-SYN,Female,0,46,Month-to-month,32.3,1485.80,No
+1055-SYN,Male,0,50,One year,106.49,5324.50,No
+1056-SYN,Female,0,65,Two year,58.38,3794.70,No
+1057-SYN,Female,0,46,One year,19.95,917.70,No
+1058-SYN,Male,1,42,Month-to-month,69.74,2929.08,No
+1059-SYN,Male,0,13,Month-to-month,26.41,343.33,No
+1060-SYN,Female,0,54,Two year,102.96,5559.84,No
+1061-SYN,Male,0,65,Two year,75.06,4878.90,No
+1062-SYN,Male,0,23,One year,60.53,1392.19,Yes
+1063-SYN,Female,0,10,One year,78.82,788.20,Yes
+1064-SYN,Female,0,1,Month-to-month,51.92,51.92,Yes
+1065-SYN,Male,0,67,Month-to-month,88.95,5959.65,No
+1066-SYN,Male,0,25,Two year,111.22,2780.50,No
+1067-SYN,Female,1,22,Month-to-month,45.05,991.10,No
+1068-SYN,Female,0,64,One year,73.1,4678.40,No
+1069-SYN,Female,0,13,One year,83.83,1089.79,No
+1070-SYN,Male,0,64,Two year,48.78,3121.92,No
+1071-SYN,Male,0,17,Month-to-month,58.47,993.99,No
+1072-SYN,Male,1,9,One year,80.54,724.86,No
+1073-SYN,Male,0,64,Month-to-month,85.05,5443.20,No
+1074-SYN,Male,0,58,One year,36.54,2119.32,No
+1075-SYN,Female,0,70,Month-to-month,50.35,3524.50,Yes
+1076-SYN,Female,0,0,Month-to-month,51.53, ,Yes
+1077-SYN,Female,0,31,Month-to-month,68.47,2122.57,Yes
+1078-SYN,Female,0,51,Month-to-month,76.68,3910.68,No
+1079-SYN,Male,0,10,Two year,76.56,765.60,Yes
+1080-SYN,Female,1,49,Two year,94.43,4627.07,No
+1081-SYN,Female,0,18,Two year,22.38,402.84,No
+1082-SYN,Male,0,17,Two year,108.99,1852.83,No
+1083-SYN,Female,0,29,One year,26.51,768.79,Yes
+1084-SYN,Male,0,57,Month-to-month,73.85,4209.45,No
+1085-SYN,Male,0,58,Month-to-month,97.77,5670.66,No
+1086-SYN,Female,0,60,Month-to-month,43.22,2593.20,Yes
+1087-SYN,Female,0,29,Month-to-month,91.98,2667.42,No
+1088-SYN,Male,0,61,Two year,109.05,6652.05,No
+1089-SYN,Female,0,25,Two year,25.75,643.75,No
+1090-SYN,Female,1,38,One year,80.12,3044.56,No
+1091-SYN,Female,0,12,One year,87.22,1046.64,No
+1092-SYN,Male,0,59,Month-to-month,64.59,3810.81,No
+1093-SYN,Female,0,60,One year,19.75,1185.00,No
+1094-SYN,Male,0,26,Month-to-month,109.66,2851.16,No
+1095-SYN,Female,0,67,Two year,44.18,2960.06,No
+1096-SYN,Female,0,46,Month-to-month,41.14,1892.44,No
+1097-SYN,Male,0,0,One year,113.0, ,No
+1098-SYN,Female,0,40,One year,30.09,1203.60,No
+1099-SYN,Male,0,15,One year,111.99,1679.85,No
+1100-SYN,Male,0,32,One year,55.22,1767.04,No
+1101-SYN,Male,0,35,One year,103.43,3620.05,No
+1102-SYN,Female,0,19,One year,42.93,815.67,No
+1103-SYN,Female,0,54,Two year,106.43,5747.22,No
+1104-SYN,Female,0,70,Month-to-month,38.34,2683.80,Yes
+1105-SYN,Male,0,36,One year,66.56,2396.16,No
+1106-SYN,Female,0,43,Month-to-month,46.17,1985.31,No
+1107-SYN,Male,0,38,Month-to-month,66.32,2520.16,No
+1108-SYN,Male,0,9,One year,38.79,349.11,No
+1109-SYN,Male,1,57,One year,60.74,3462.18,No
+1110-SYN,Female,0,71,Month-to-month,27.11,1924.81,No
+1111-SYN,Female,0,2,Month-to-month,92.97,185.94,Yes
+1112-SYN,Female,0,48,One year,45.02,2160.96,No
+1113-SYN,Male,1,16,Month-to-month,86.68,1386.88,No
+1114-SYN,Female,0,49,Month-to-month,57.98,2841.02,No
+1115-SYN,Female,0,16,One year,21.22,339.52,No
+1116-SYN,Female,0,0,Month-to-month,25.31, ,No
+1117-SYN,Male,0,13,Two year,40.38,524.94,No
+1118-SYN,Male,0,58,Month-to-month,26.5,1537.00,No
+1119-SYN,Female,0,72,Two year,109.99,7919.28,No
+1120-SYN,Male,1,32,One year,70.83,2266.56,No
+1121-SYN,Female,0,67,Two year,112.35,7527.45,No
+1122-SYN,Female,0,0,One year,19.05, ,Yes
+1123-SYN,Male,1,31,One year,65.53,2031.43,No
+1124-SYN,Female,1,39,Month-to-month,23.53,917.67,No
+1125-SYN,Male,0,54,Two year,110.52,5968.08,No
+1126-SYN,Male,0,53,Two year,54.23,2874.19,No
+1127-SYN,Male,0,64,Month-to-month,24.74,1583.36,No
+1128-SYN,Female,1,29,Two year,64.51,1870.79,No
+1129-SYN,Female,0,63,Two year,79.01,4977.63,No
+1130-SYN,Female,1,7,Month-to-month,112.88,790.16,Yes
+1131-SYN,Male,0,18,Two year,59.54,1071.72,No
+1132-SYN,Male,0,40,Month-to-month,91.27,3650.80,No
+1133-SYN,Female,0,67,One year,92.63,6206.21,Yes
+1134-SYN,Female,1,56,One year,34.93,1956.08,Yes
+1135-SYN,Female,0,15,One year,74.11,1111.65,No
+1136-SYN,Male,0,55,One year,26.78,1472.90,No
+1137-SYN,Female,1,24,One year,50.33,1207.92,No
+1138-SYN,Male,0,31,One year,99.18,3074.58,No
+1139-SYN,Male,0,8,Two year,98.33,786.64,Yes
+1140-SYN,Male,0,43,Two year,54.3,2334.90,No
+1141-SYN,Male,1,40,Month-to-month,110.42,4416.80,No
+1142-SYN,Female,0,13,One year,65.52,851.76,No
+1143-SYN,Male,0,63,Two year,31.27,1970.01,No
+1144-SYN,Male,0,38,One year,100.28,3810.64,No
+1145-SYN,Male,0,58,One year,54.19,3143.02,No
+1146-SYN,Male,0,20,Two year,42.73,854.60,Yes
+1147-SYN,Male,0,41,One year,34.07,1396.87,No
+1148-SYN,Female,0,10,Month-to-month,38.83,388.30,Yes
+1149-SYN,Male,0,53,Two year,64.09,3396.77,No
+1150-SYN,Female,0,15,One year,95.98,1439.70,No
+1151-SYN,Male,0,32,Month-to-month,91.81,2937.92,No
+1152-SYN,Male,0,19,One year,46.14,876.66,No
+1153-SYN,Male,0,32,Month-to-month,117.24,3751.68,No
+1154-SYN,Female,0,59,Month-to-month,117.1,6908.90,No
+1155-SYN,Female,0,57,Month-to-month,109.44,6238.08,Yes
+1156-SYN,Male,0,24,One year,78.05,1873.20,No
+1157-SYN,Female,0,65,Two year,104.61,6799.65,No
+1158-SYN,Female,0,0,One year,28.58, ,Yes
+1159-SYN,Female,1,43,Two year,32.14,1382.02,No
+1160-SYN,Female,0,26,Month-to-month,99.47,2586.22,No
+1161-SYN,Female,0,39,Month-to-month,25.79,1005.81,Yes
+1162-SYN,Male,0,52,Month-to-month,28.14,1463.28,No
+1163-SYN,Female,0,20,One year,57.78,1155.60,No
+1164-SYN,Female,0,6,Month-to-month,49.24,295.44,Yes
+1165-SYN,Female,0,46,Month-to-month,82.45,3792.70,No
+1166-SYN,Male,0,55,One year,108.16,5948.80,No
+1167-SYN,Male,0,58,Two year,95.31,5527.98,No
+1168-SYN,Female,0,50,Month-to-month,26.9,1345.00,No
+1169-SYN,Male,0,18,Month-to-month,52.79,950.22,No
+1170-SYN,Male,0,49,Month-to-month,67.05,3285.45,No
+1171-SYN,Female,1,61,Two year,49.45,3016.45,No
+1172-SYN,Female,0,20,Month-to-month,82.03,1640.60,No
+1173-SYN,Female,0,60,Month-to-month,36.3,2178.00,No
+1174-SYN,Male,1,49,Two year,53.92,2642.08,No
+1175-SYN,Female,0,4,Two year,84.79,339.16,Yes
+1176-SYN,Male,0,39,Two year,82.9,3233.10,No
+1177-SYN,Male,1,47,One year,62.68,2945.96,No
+1178-SYN,Female,0,59,One year,41.53,2450.27,No
+1179-SYN,Female,0,51,One year,28.71,1464.21,No
+1180-SYN,Male,1,64,Two year,69.02,4417.28,Yes
+1181-SYN,Male,0,40,One year,95.76,3830.40,No
+1182-SYN,Male,0,17,One year,20.59,350.03,Yes
+1183-SYN,Male,0,36,Two year,113.66,4091.76,No
+1184-SYN,Female,1,28,Two year,24.55,687.40,No
+1185-SYN,Female,0,35,One year,108.51,3797.85,No
+1186-SYN,Male,0,26,Month-to-month,77.19,2006.94,No
+1187-SYN,Female,0,25,One year,36.21,905.25,No
+1188-SYN,Male,0,21,One year,97.21,2041.41,No
+1189-SYN,Male,0,57,Two year,73.52,4190.64,No
+1190-SYN,Female,0,50,Two year,91.79,4589.50,No
+1191-SYN,Female,0,18,Two year,54.03,972.54,No
+1192-SYN,Female,0,6,Two year,47.64,285.84,Yes
+1193-SYN,Male,1,40,Two year,91.3,3652.00,No
+1194-SYN,Male,1,55,Month-to-month,59.77,3287.35,No
+1195-SYN,Female,0,5,Two year,20.23,101.15,Yes
+1196-SYN,Female,0,45,Month-to-month,71.41,3213.45,No
+1197-SYN,Male,1,46,Month-to-month,80.39,3697.94,No
+1198-SYN,Male,0,19,One year,63.09,1198.71,Yes
+1199-SYN,Male,0,51,Two year,99.16,5057.16,No
+1200-SYN,Female,0,44,Month-to-month,77.47,3408.68,No
+1201-SYN,Male,0,5,Month-to-month,24.15,120.75,Yes
+1202-SYN,Male,1,13,Month-to-month,19.24,250.12,No
+1203-SYN,Female,0,66,Month-to-month,78.81,5201.46,No
+1204-SYN,Male,0,65,Two year,48.94,3181.10,No
+1205-SYN,Female,0,61,One year,89.54,5461.94,Yes
+1206-SYN,Male,0,10,One year,92.18,921.80,Yes
+1207-SYN,Female,0,29,One year,82.4,2389.60,No
+1208-SYN,Female,0,70,Month-to-month,85.92,6014.40,No
+1209-SYN,Female,0,10,Two year,106.0,1060.00,Yes
+1210-SYN,Female,0,25,One year,112.47,2811.75,No
+1211-SYN,Female,0,42,Two year,78.12,3281.04,No
+1212-SYN,Male,0,0,One year,103.75, ,Yes
+1213-SYN,Male,1,27,Month-to-month,57.16,1543.32,No
+1214-SYN,Female,0,14,Two year,28.67,401.38,No
+1215-SYN,Male,0,3,Two year,21.09,63.27,Yes
+1216-SYN,Female,0,5,Two year,24.58,122.90,Yes
+1217-SYN,Female,1,8,Month-to-month,105.97,847.76,No
+1218-SYN,Male,0,26,Two year,29.2,759.20,Yes
+1219-SYN,Male,0,36,One year,65.71,2365.56,No
+1220-SYN,Female,1,54,One year,44.12,2382.48,No
+1221-SYN,Female,0,41,Two year,94.92,3891.72,No
+1222-SYN,Male,0,3,Two year,96.91,290.73,Yes
+1223-SYN,Male,0,6,One year,71.79,430.74,Yes
+1224-SYN,Female,0,21,Month-to-month,61.61,1293.81,No
+1225-SYN,Male,0,0,Two year,52.78, ,Yes
+1226-SYN,Male,0,44,Month-to-month,113.72,5003.68,No
+1227-SYN,Male,0,29,Two year,67.83,1967.07,No
+1228-SYN,Female,1,71,One year,96.69,6864.99,No
+1229-SYN,Female,0,11,Two year,60.21,662.31,No
+1230-SYN,Male,0,64,Month-to-month,35.11,2247.04,No
+1231-SYN,Male,0,68,One year,77.41,5263.88,No
+1232-SYN,Female,0,66,One year,33.53,2212.98,No
+1233-SYN,Female,0,32,Two year,75.92,2429.44,No
+1234-SYN,Male,0,30,Month-to-month,68.77,2063.10,No
+1235-SYN,Male,0,41,Month-to-month,78.29,3209.89,No
+1236-SYN,Male,0,33,Two year,115.51,3811.83,No
+1237-SYN,Male,0,13,Two year,37.54,488.02,No
+1238-SYN,Male,0,38,One year,61.49,2336.62,No
+1239-SYN,Female,0,59,Two year,21.39,1262.01,No
+1240-SYN,Female,1,37,Month-to-month,64.33,2380.21,No
+1241-SYN,Female,0,55,Two year,88.12,4846.60,No
+1242-SYN,Female,0,29,One year,85.96,2492.84,No
+1243-SYN,Female,0,12,Two year,107.47,1289.64,No
+1244-SYN,Female,1,20,One year,43.01,860.20,No
+1245-SYN,Male,0,66,One year,85.52,5644.32,No
+1246-SYN,Male,1,1,Two year,56.87,56.87,Yes
+1247-SYN,Male,0,27,Month-to-month,34.08,920.16,No
+1248-SYN,Male,0,58,One year,72.1,4181.80,No
+1249-SYN,Female,0,66,Two year,52.29,3451.14,No
+1250-SYN,Male,0,23,Two year,57.25,1316.75,No
+1251-SYN,Female,0,45,Month-to-month,81.76,3679.20,No
+1252-SYN,Female,0,9,Month-to-month,59.86,538.74,Yes
+1253-SYN,Male,0,28,One year,48.35,1353.80,No
+1254-SYN,Male,0,59,Two year,39.2,2312.80,No
+1255-SYN,Male,0,24,Month-to-month,64.92,1558.08,No
+1256-SYN,Female,0,45,One year,84.6,3807.00,No
+1257-SYN,Female,0,70,Month-to-month,82.96,5807.20,No
+1258-SYN,Female,0,34,One year,88.42,3006.28,No
+1259-SYN,Female,0,0,One year,98.54, ,No
+1260-SYN,Female,1,54,One year,80.34,4338.36,Yes
+1261-SYN,Female,0,49,Month-to-month,23.71,1161.79,No
+1262-SYN,Male,0,67,Month-to-month,101.13,6775.71,No
+1263-SYN,Male,0,9,Month-to-month,83.6,752.40,Yes
+1264-SYN,Male,0,23,One year,95.63,2199.49,No
+1265-SYN,Male,0,68,Two year,34.79,2365.72,No
+1266-SYN,Male,0,38,One year,37.74,1434.12,No
+1267-SYN,Male,0,14,One year,73.51,1029.14,No
+1268-SYN,Male,0,63,Month-to-month,73.72,4644.36,No
+1269-SYN,Male,0,63,One year,34.46,2170.98,No
+1270-SYN,Female,0,59,One year,87.59,5167.81,No
+1271-SYN,Male,0,54,One year,59.88,3233.52,No
+1272-SYN,Female,0,3,Month-to-month,20.06,60.18,Yes
+1273-SYN,Male,1,65,Two year,66.42,4317.30,No
+1274-SYN,Female,0,53,Two year,80.53,4268.09,No
+1275-SYN,Female,0,70,One year,95.06,6654.20,No
+1276-SYN,Female,0,70,One year,23.27,1628.90,No
+1277-SYN,Female,0,42,Two year,68.37,2871.54,No
+1278-SYN,Female,0,63,Month-to-month,97.2,6123.60,No
+1279-SYN,Female,0,11,Month-to-month,96.42,1060.62,Yes
+1280-SYN,Male,0,51,One year,48.04,2450.04,Yes
+1281-SYN,Male,0,7,Two year,96.9,678.30,No
+1282-SYN,Male,1,10,Month-to-month,39.25,392.50,No
+1283-SYN,Male,0,4,Month-to-month,60.16,240.64,Yes
+1284-SYN,Female,0,39,Month-to-month,74.21,2894.19,No
+1285-SYN,Male,0,40,Two year,20.04,801.60,No
+1286-SYN,Female,0,5,Month-to-month,100.48,502.40,No
+1287-SYN,Male,0,49,One year,77.39,3792.11,No
+1288-SYN,Male,0,70,Two year,28.2,1974.00,No
+1289-SYN,Male,0,1,Month-to-month,60.7,60.70,Yes
+1290-SYN,Male,0,27,Two year,104.95,2833.65,No
+1291-SYN,Male,0,31,Two year,63.08,1955.48,No
+1292-SYN,Female,0,18,One year,90.97,1637.46,Yes
+1293-SYN,Male,0,6,Two year,89.72,538.32,Yes
+1294-SYN,Male,0,10,One year,56.89,568.90,Yes
+1295-SYN,Female,0,7,Month-to-month,49.63,347.41,No
+1296-SYN,Female,0,14,One year,54.33,760.62,No
+1297-SYN,Female,0,34,Two year,96.46,3279.64,No
+1298-SYN,Male,0,42,Two year,104.96,4408.32,No
+1299-SYN,Male,0,39,Two year,76.47,2982.33,No

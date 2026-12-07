@@ -1,0 +1,220 @@
+# AutoResearch AI — local stack. Use the Makefile (it passes --env-file .env):
+#   make infra-up     postgres, redis, seaweedfs (S3), mlflow       (daily development; apps run natively)
+#   make stack-up     + migrate, api, workers, web in containers      (staging-like)
+# Sized for a 16 GB Apple Silicon Mac (docs/ARCHITECTURE.md §6.1). All ports bind to 127.0.0.1 only.
+name: autoresearch
+
+x-app-env: &app-env
+  AR_ENV: ${AR_ENV:-development}
+  AR_LOG_LEVEL: ${AR_LOG_LEVEL:-INFO}
+  AR_SECRET_KEY: ${AR_SECRET_KEY:?run make env}
+  AR_CORS_ORIGINS: '["http://localhost:3100"]'
+  AR_DATABASE_URL: postgresql+psycopg://autoresearch_app:${AR_PG_APP_PASSWORD}@postgres:5432/autoresearch
+  AR_MIGRATION_DATABASE_URL: postgresql+psycopg://autoresearch_owner:${AR_PG_OWNER_PASSWORD}@postgres:5432/autoresearch
+  AR_REDIS_URL: redis://:${AR_REDIS_PASSWORD}@redis:6379/0
+  AR_S3_ENDPOINT_URL: http://seaweedfs:8333
+  AR_S3_ACCESS_KEY_ID: ${AR_S3_ACCESS_KEY_ID}
+  AR_S3_SECRET_ACCESS_KEY: ${AR_S3_SECRET_ACCESS_KEY}
+  AR_S3_BUCKET: ${AR_S3_BUCKET:-autoresearch}
+  AR_MLFLOW_TRACKING_URI: http://mlflow:5000
+  OMP_NUM_THREADS: "1"
+
+x-python-app: &python-app
+  build:
+    context: ../..
+    dockerfile: infra/docker/python.Dockerfile
+    args:
+      GIT_SHA: ${GIT_SHA:-unknown}
+  image: autoresearch/python-app:dev
+  environment: *app-env
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: ["/tmp"]
+
+services:
+  # ------------------------------------------------------------------ infrastructure (profile: infra)
+  postgres:
+    profiles: [infra, app]
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: autoresearch_owner
+      POSTGRES_PASSWORD: ${AR_PG_OWNER_PASSWORD:?run make env}
+      POSTGRES_DB: autoresearch
+      AR_PG_APP_PASSWORD: ${AR_PG_APP_PASSWORD}
+      AR_PG_MLFLOW_PASSWORD: ${AR_PG_MLFLOW_PASSWORD}
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=100"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoresearch_owner -d autoresearch"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+    restart: unless-stopped
+
+  redis:
+    profiles: [infra, app]
+    image: redis:8.2-alpine
+    command: ["redis-server", "--requirepass", "${AR_REDIS_PASSWORD:?run make env}", "--maxmemory", "100mb",
+              "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    ports: ["127.0.0.1:6380:6379"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PW}\" --no-auth-warning ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    environment:
+      REDIS_PW: ${AR_REDIS_PASSWORD}
+    mem_limit: 128m
+    restart: unless-stopped
+
+  seaweedfs:
+    profiles: [infra, app]
+    image: chrislusf/seaweedfs:4.00
+    entrypoint: ["/bin/sh", "/entrypoint-ar.sh"]
+    environment:
+      S3_ACCESS_KEY: ${AR_S3_ACCESS_KEY_ID:?run make env}
+      S3_SECRET_KEY: ${AR_S3_SECRET_ACCESS_KEY:?run make env}
+    volumes:
+      - s3data:/data
+      - ./seaweedfs/entrypoint.sh:/entrypoint-ar.sh:ro
+    ports: ["127.0.0.1:8333:8333"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 384m  # measured ~210 MB idle
+    restart: unless-stopped
+
+  mlflow:
+    profiles: [infra, app]
+    build:
+      context: ../..
+      dockerfile: infra/docker/mlflow.Dockerfile
+    image: autoresearch/mlflow:3.18.0
+    depends_on:
+      postgres: {condition: service_healthy}
+      seaweedfs: {condition: service_healthy}
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://seaweedfs:8333
+      AWS_ACCESS_KEY_ID: ${AR_S3_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AR_S3_SECRET_ACCESS_KEY}
+      AWS_DEFAULT_REGION: us-east-1
+      # We only use tracking + artifacts. MLflow's GenAI job runner starts ~8 processes (~200 MB each).
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      MLFLOW_SERVER_JOB_ENABLE_PERIODIC_TASKS: "false"
+      BACKEND_URI: postgresql+psycopg2://mlflow:${AR_PG_MLFLOW_PASSWORD}@postgres:5432/mlflow
+    command: >-
+      sh -c 'exec mlflow server --backend-store-uri "$$BACKEND_URI"
+      --artifacts-destination s3://mlflow-artifacts/ --serve-artifacts
+      --host 0.0.0.0 --port 5000 --workers 1
+      --allowed-hosts "localhost,localhost:*,127.0.0.1,127.0.0.1:*,mlflow,mlflow:*"'
+    ports: ["127.0.0.1:5050:5000"]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    mem_limit: 512m
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ application (profile: app)
+  migrate:
+    <<: *python-app
+    profiles: [app]
+    restart: "no"
+    command: ["sh", "-c", "alembic -c packages/core/alembic.ini upgrade head && python -m autoresearch_core.bootstrap"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      seaweedfs: {condition: service_healthy}
+
+  api:
+    <<: *python-app
+    profiles: [app]
+    command: ["uvicorn", "autoresearch_api.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000",
+              "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    ports: ["127.0.0.1:8100:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+
+  worker-ml:
+    <<: *python-app
+    profiles: [app]
+    command: ["celery", "-A", "autoresearch_worker.celery_app", "worker", "-Q", "ml", "--concurrency", "1",
+              "-n", "ml@%h", "--max-memory-per-child", "2500000"]
+    depends_on: &worker-deps
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:  # pings this exact worker node, not "any worker"
+      test: ["CMD-SHELL", "celery -A autoresearch_worker.celery_app inspect ping -d ml@$$(hostname) --timeout 5 | grep -q pong"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 20s
+    mem_limit: 3g
+
+  worker-agent:
+    <<: *python-app
+    profiles: [app]
+    command: ["celery", "-A", "autoresearch_worker.celery_app", "worker", "-Q", "agent", "--concurrency", "2", "-n", "agent@%h"]
+    depends_on: *worker-deps
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A autoresearch_worker.celery_app inspect ping -d agent@$$(hostname) --timeout 5 | grep -q pong"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 20s
+    mem_limit: 768m  # each process loads the ML libraries (~200 MB)
+
+  worker-default:
+    <<: *python-app
+    profiles: [app]
+    command: ["celery", "-A", "autoresearch_worker.celery_app", "worker", "-Q", "default", "--concurrency", "2", "-n", "default@%h",
+              "-B"]  # embedded scheduler: outbox safety net
+    depends_on: *worker-deps
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A autoresearch_worker.celery_app inspect ping -d default@$$(hostname) --timeout 5 | grep -q pong"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 20s
+    mem_limit: 768m
+
+  web:
+    profiles: [app]
+    build:
+      context: ../../apps/web
+      dockerfile: ../../infra/docker/web.Dockerfile
+    image: autoresearch/web:dev
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:3100:3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  s3data:

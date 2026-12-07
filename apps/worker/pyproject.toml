@@ -1,0 +1,25 @@
+[project]
+name = "autoresearch-worker"
+version = "0.1.0"
+description = "AutoResearch AI background workers (Celery): ml, agent and default queues."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "autoresearch-core",
+    "celery[redis]>=5.7,<5.8",
+    # The ML engine (the prototype package autoresearch/, moving to packages/engine in Phase 3).
+    # Importing any part of it loads the whole package, so the full stack is needed.
+    "pandas>=3.1,<3.2",
+    "numpy>=2.5,<2.6",
+    "scipy>=1.18,<1.19",
+    "scikit-learn>=1.9,<1.10",
+    "imbalanced-learn>=0.14,<0.15",
+    "xgboost>=3.4,<3.5",
+    "lightgbm>=4.7,<4.8",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autoresearch_worker"]
