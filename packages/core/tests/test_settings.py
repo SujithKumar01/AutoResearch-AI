@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from pydantic import ValidationError
 
@@ -10,6 +12,13 @@ BASE = {
     "s3_secret_access_key": "s",
     "secret_key": "r" * 48,
 }
+
+
+@pytest.fixture(autouse=True)
+def _no_ar_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Settings here come only from the arguments: drop AR_* variables (conftest.py sets some when there is no .env)."""
+    for key in [k for k in os.environ if k.startswith("AR_")]:
+        monkeypatch.delenv(key)
 
 
 def make(**overrides: object) -> Settings:
