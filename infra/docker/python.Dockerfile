@@ -22,8 +22,9 @@ RUN uv sync --frozen --no-default-groups --all-packages --no-editable
 FROM python:3.12-slim-bookworm AS runtime
 ARG GIT_SHA=unknown
 ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 AR_GIT_SHA=$GIT_SHA
+# Security updates for the base image's OS packages (the image scan fails on HIGH/CRITICAL with a fix available).
 # libgomp: OpenMP runtime needed by XGBoost and LightGBM.
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app --no-create-home app
 WORKDIR /app
 COPY --from=build --chown=app:app /app/.venv /app/.venv
